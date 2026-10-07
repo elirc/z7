@@ -2,9 +2,7 @@
 
 ## The right mindset
 
-Do not read this repo folder-by-folder.
-
-Read it by execution path.
+Do not read this repo folder-by-folder. Read it by execution path.
 
 The main question to ask is:
 - "When a page renders, which files participate, and why does each one exist?"
@@ -21,22 +19,28 @@ The main question to ask is:
 
 ## First feature to study
 
-Start with the dashboard:
-- route: [src/app/page.tsx](/c:/Users/Owner/Desktop/z7/src/app/page.tsx)
-- feature mapper: [src/features/dashboard/server/get-dashboard-page-data.ts](/c:/Users/Owner/Desktop/z7/src/features/dashboard/server/get-dashboard-page-data.ts)
-- shared service: [src/features/shared/server/hiring-service.ts](/c:/Users/Owner/Desktop/z7/src/features/shared/server/hiring-service.ts)
-- repository: [src/features/shared/server/hiring-repository.ts](/c:/Users/Owner/Desktop/z7/src/features/shared/server/hiring-repository.ts)
-- data source: [src/features/shared/data/hiring-dataset.ts](/c:/Users/Owner/Desktop/z7/src/features/shared/data/hiring-dataset.ts)
-- screen: [src/features/dashboard/components/dashboard-home.tsx](/c:/Users/Owner/Desktop/z7/src/features/dashboard/components/dashboard-home.tsx)
+Start with the dashboard (paths relative to the repository root):
+- route: `src/app/page.tsx`
+- feature mapper: `src/features/dashboard/server/get-dashboard-page-data.ts`
+- shared service: `src/features/shared/server/hiring-service.ts`
+- repository: `src/features/shared/server/hiring-repository.ts`
+- data source: `src/features/shared/data/hiring-dataset.ts`
+- screen: `src/features/dashboard/components/dashboard-home.tsx`
 
 ## Questions to ask while reading
 
 - Why is the route file small?
 - Why is the feature mapper not shared across all pages?
 - Why is the repository so boring?
-- Which file should change if note permissions change?
-- Which file should change if the shape of the dashboard cards changes?
-- Which file should change if the storage layer becomes PostgreSQL?
+- Which file should change if note permissions change? (`src/features/shared/server/permissions.ts:20-50`)
+- Which file should change if the shape of the dashboard cards changes? (`get-dashboard-page-data.ts:66-91` and `dashboard-home.tsx`)
+- Which file should change if the storage layer becomes PostgreSQL? (`hiring-repository.ts`, and probably `hiring-service.ts:38-86` once joins move into queries)
+
+## A hands-on exercise per level
+
+- **Junior.** **Goal:** see a role change. **Check:** change `CURRENT_USER_ID` in `src/features/shared/server/current-user.ts:5` to the interviewer's id from the dataset and reload `/decisions`; the compensation column disappears.
+- **Mid-level.** **Goal:** find intentionally repeated logic. **Check:** compare `compareTimestampsDesc` in the dashboard mapper (`:20-32`) with `compareTimestampsAsc` in the interviews mapper (`src/features/interviews/server/get-interviews-page-data.ts:20-32`); decide whether they should be shared and where.
+- **Senior.** **Goal:** find where complexity will accumulate. **Check:** list every place that iterates the full snapshot (`getWorkspaceSnapshot` plus each mapper) and estimate the cost with 10,000 applications.
 
 ## What to notice as you level up
 
@@ -51,3 +55,4 @@ Mid-level:
 Senior:
 - notice what can be swapped later without rewriting feature screens
 - notice where future complexity will accumulate first
+</content>

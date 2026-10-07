@@ -46,9 +46,16 @@ Rule of thumb:
 - cross-feature UI patterns go in `src/features/shared`
 
 Current shared frontend building blocks:
-- [src/features/shared/components/app-shell.tsx](/c:/Users/Owner/Desktop/z7/src/features/shared/components/app-shell.tsx)
-- [src/features/shared/components/section-card.tsx](/c:/Users/Owner/Desktop/z7/src/features/shared/components/section-card.tsx)
-- [src/features/shared/components/status-badge.tsx](/c:/Users/Owner/Desktop/z7/src/features/shared/components/status-badge.tsx)
+- `src/features/shared/components/app-shell.tsx`
+- `src/features/shared/components/section-card.tsx`
+- `src/features/shared/components/status-badge.tsx`
+
+Notes on the current code:
+- Every page is an async server component; there are no client components (`"use client"`) and no client-side state library, which matches the "server-rendered page data" decision in `01-major-decisions-log.md`.
+- Screen props are typed from the mapper itself, for example `Awaited<ReturnType<typeof getCandidatesPageData>>` (`src/features/candidates/components/candidates-screen.tsx:6`), so changing a mapper's return shape is a compile error in its screen.
+- Feature folders currently hold `components/` and `server/` only; there are no feature-local schemas yet.
+
+Exercise: **Goal:** confirm there is no client code. **Check:** grep `src/` for `"use client"`; expect zero matches.
 
 Why this is a good training shape:
 - each screen is owned by a feature

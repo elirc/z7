@@ -81,3 +81,24 @@ That seems simpler at first, but it breaks as soon as:
 - one candidate applies to multiple jobs
 - different roles require different stage templates
 - one application is offer-ready while another is still in intake
+
+## Where the model lives in code
+
+- Types: `src/features/shared/types/hiring.ts` (roles `:1-6`, stages `:10-19`, application statuses `:21-26`, entity shapes `:65-174`).
+- Data: `src/features/shared/data/hiring-dataset.ts`.
+- Joins: `getWorkspaceSnapshot` (`src/features/shared/server/hiring-service.ts:38-86`) turns flat arrays into `ApplicationRecord`s (`:19-30`).
+
+## How the invariants are (and are not) enforced
+
+| Invariant | Enforcement today |
+|---|---|
+| application has a valid candidate and job | runtime throw while building the snapshot (`hiring-service.ts:53-55`) |
+| application points to a recruiter and hiring manager | same throw (`:50-55`) |
+| notes not globally visible | `canViewNote` on the notes page only (`src/features/shared/server/permissions.ts:20-50`) |
+| compensation not rendered for every role | `canViewCompensation` on the decisions page (`:12-18`) |
+| zero or one decision per application | `find` returns the first match (`hiring-service.ts:70-72`); a second decision for the same application would be silently ignored |
+| activity describes workflow changes | not enforceable yet; activity is seed data |
+
+## Exercise
+
+**Goal:** test an invariant. **Check:** add a second `HiringDecision` for an application that already has one and load `/decisions`; only the first appears, with no error. Decide whether the snapshot builder should throw instead.

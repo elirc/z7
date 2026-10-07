@@ -105,3 +105,13 @@ What a new developer should learn from this stage:
 - build verification matters even when lint passes
 - shared helper contracts are high-leverage and easy to get wrong
 - docs should describe the repo as it actually exists now
+
+## Reconciling the journal with the code in this clone
+
+- Stage 5 says verification was lint and build. The repository now also has `npm test` (`package.json:10`) and `src/features/shared/server/page-data.test.ts` with eight cases, several of them pinning bug fixes (timestamp ordering with invalid dates, the paused-application product decision at `:154-172`).
+- Stage 4's "one API route" is `src/app/api/workspace/route.ts:6-24`; it has no permission check.
+- Not recorded: five of the six mappers were split into an async loader and a pure `build*PageData` function so they could be tested; notes was not.
+
+### Exercise
+
+**Goal:** add the missing stage. **Check:** write a "Stage 6: Tests" entry in the format above naming `page-data.test.ts`, what it protects, and what it still misses (`canViewNote`).
